@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock</title>
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#0f1115;color:#e8e8e8}
+#time{font-size:clamp(48px,14vw,160px);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#date{font-size:clamp(16px,3vw,28px);opacity:.75;margin-top:.3em}
+footer{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:13px;opacity:.6;padding:0 16px}
+footer a{color:#e8e8e8}
+</style>
+</head>
+<body>
+<div id="time">--:--:--</div>
+<div id="date"></div>
+<footer>このサイトは、開発者が個人で使うファイル同期ツール（<a href="https://rclone.org/">rclone</a> を使用。開発者自身の Google ドライブとの同期のみ）のページです。 ・ <a href="privacy.html">プライバシーポリシー</a></footer>
+<script>
+const t=document.getElementById('time'),d=document.getElementById('date');
+function tick(){const n=new Date();t.textContent=n.toLocaleTimeString('ja-JP',{hour12:false});d.textContent=n.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
